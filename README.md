@@ -49,9 +49,9 @@ cd services/shipping && npm install && REDIS_URL=redis://localhost:6379 PORT=300
 ## Docker
 
 ```bash
-docker build -t priyanksolanki99/orders:1.0 services/orders
+docker build -t priyanksolanki99/orders:1.1 services/orders
 docker build -t priyanksolanki99/shipping:1.0 services/shipping
-docker push priyanksolanki99/orders:1.0
+docker push priyanksolanki99/orders:1.1
 docker push priyanksolanki99/shipping:1.0
 ```
 

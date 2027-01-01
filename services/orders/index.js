@@ -59,14 +59,28 @@ app.post('/orders', async (req, res) => {
 });
 
 app.get('/orders', async (_req, res) => {
-  const { rows } = await pool.query('SELECT * FROM orders ORDER BY id');
-  res.json(rows);
+  try {
+    const { rows } = await pool.query('SELECT * FROM orders ORDER BY id');
+    return res.json(rows);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'internal error' });
+  }
 });
 
+// Must be declared before '/orders/:id' so that 'health' is not read as an id.
+app.get('/orders/health', (_req, res) => res.json({ status: 'ok' }));
+
 app.get('/orders/:id', async (req, res) => {
-  const { rows } = await pool.query('SELECT * FROM orders WHERE id = $1', [req.params.id]);
-  if (rows.length === 0) return res.status(404).json({ error: 'order not found' });
-  return res.json(rows[0]);
+  if (!/^\d+$/.test(req.params.id)) return res.status(400).json({ error: 'id must be an integer' });
+  try {
+    const { rows } = await pool.query('SELECT * FROM orders WHERE id = $1', [req.params.id]);
+    if (rows.length === 0) return res.status(404).json({ error: 'order not found' });
+    return res.json(rows[0]);
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: 'internal error' });
+  }
 });
 
 async function main() {
