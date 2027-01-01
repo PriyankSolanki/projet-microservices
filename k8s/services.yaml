@@ -1,5 +1,5 @@
 # Orders service (REST, Deployment + Service).
-# Replace YOUR_DOCKERHUB_USER with your Docker Hub username after pushing the image.
+# Images are published on Docker Hub under priyanksolanki99.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: orders
-          image: YOUR_DOCKERHUB_USER/orders:1.0
+          image: priyanksolanki99/orders:1.0
           ports:
             - containerPort: 3000
           env:
@@ -55,7 +55,7 @@ spec:
     spec:
       containers:
         - name: shipping
-          image: YOUR_DOCKERHUB_USER/shipping:1.0
+          image: priyanksolanki99/shipping:1.0
           ports:
             - containerPort: 3000
           env:

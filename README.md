@@ -49,13 +49,13 @@ cd services/shipping && npm install && REDIS_URL=redis://localhost:6379 PORT=300
 ## Docker
 
 ```bash
-docker build -t YOUR_DOCKERHUB_USER/orders:1.0 services/orders
-docker build -t YOUR_DOCKERHUB_USER/shipping:1.0 services/shipping
-docker push YOUR_DOCKERHUB_USER/orders:1.0
-docker push YOUR_DOCKERHUB_USER/shipping:1.0
+docker build -t priyanksolanki99/orders:1.0 services/orders
+docker build -t priyanksolanki99/shipping:1.0 services/shipping
+docker push priyanksolanki99/orders:1.0
+docker push priyanksolanki99/shipping:1.0
 ```
 
-Remplacer `YOUR_DOCKERHUB_USER` dans `k8s/services.yaml` par votre identifiant Docker Hub.
+Les images sont publiées sous `priyanksolanki99` sur Docker Hub ; si vous utilisez un autre compte, remplacez ce nom dans `k8s/services.yaml`.
 
 ## Kubernetes (minikube)
 
